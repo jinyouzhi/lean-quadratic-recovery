@@ -1,0 +1,16 @@
+name = "ow04-certificate"
+version = "0.1.0"
+defaultTargets = ["OW04Recovery"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "OW04Recovery"
+globs = ["Alphabet", "AlphabetBound", "AlphabetCode", "AugmentStability", "Boundary", "Certificate", "Classification", "ConeResidual", "Frozen", "IntegerShift", "Joint", "JointBase", "JointReadings", "Magnitude", "OW04Recovery", "Reduction", "RowStability", "SignPatterns", "Transfer", "Weighted", "LocalTable.+", "Conjectures.+"]

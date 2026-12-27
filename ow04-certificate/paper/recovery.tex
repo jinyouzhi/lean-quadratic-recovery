@@ -1,0 +1,337 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=15pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs,fancyhdr,xcolor,hyperref}
+\definecolor{deep}{HTML}{123C3E}
+\definecolor{teal}{HTML}{116556}
+\definecolor{slate}{HTML}{4C626C}
+\definecolor{rust}{HTML}{99432D}
+\hypersetup{hypertexnames=false,colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,
+ pdftitle={Three supplementary rows for nonnegative phase retrieval},
+ pdfauthor={Jin, Youzhi},
+ pdfsubject={Research preprint with Lean 4 proofs. Not peer reviewed.}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}NONNEGATIVE PHASE RETRIEVAL}
+\fancyhead[R]{\small\sffamily\color{slate}Recovery after one erasure}
+\fancyfoot[L]{\small\sffamily\color{slate}Preprint \quad / \quad 27 December 2026}
+\fancyfoot[R]{\sffamily\color{deep}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.075}\selectfont
+\raggedbottom
+\newcommand{\topic}[2]{\clearpage\pdfbookmark[0]{#1. #2}{sec.#1}{\large\sffamily\bfseries\color{teal}#1\quad}
+ {\LARGE\bfseries\color{deep}#2}\par\medskip}
+\newcommand{\sub}[1]{\par\medskip{\sffamily\bfseries\color{deep}#1}\par\nobreak}
+\newcommand{\markline}[1]{{\sffamily\bfseries\color{teal}#1}\enspace}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\ex}[1]{\mathrm e\left(#1\right)}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\sgap}{N(\log N)^3}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\orig}[3]{\href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/#2/lean/Conjectures/TriangleLogSaving/#3.lean}{#1}}
+\newcommand{\sv}{\mathrm{s}}
+\newcommand{\supp}{\mathrm{supp}}
+\newcommand{\prf}[1]{\par\medskip{\footnotesize\sffamily\color{slate}LEAN\quad #1}\par}
+\newcommand{\hrefpaper}[2]{\href{#1}{\textit{#2}}}
+\newcommand{\mc}{\mathcal}
+\newcommand{\ones}{\mathbf 1}
+\newcommand{\NNR}{\RR_+}
+\newcommand{\Me}{M_{-e}}
+\newcommand{\st}{\mathsf{S}_3}
+\newcommand{\wt}{\widetilde}
+\begin{document}
+{\sffamily\small\bfseries\color{rust}PREPRINT \quad / \quad NOT PEER REVIEWED}\par
+\vspace{3mm}
+{\fontsize{25}{29}\selectfont\bfseries\color{deep}
+Three supplementary rows for\\nonnegative phase retrieval\par}
+\vspace{2mm}
+{\sffamily\color{slate}An optimal extension of a fixed 181-row table after one erasure}\par
+\vspace{1.5mm}
+{\large\bfseries\color{deep}Jin, Youzhi}\quad{\small\href{mailto:jinyouzhi.lyg@gmail.com}{\nolinkurl{jinyouzhi.lyg@gmail.com}}}\hfill{\small\sffamily\color{slate}27 December 2026}\par
+{\small\color{slate}Developed with substantial AI assistance. See the disclosure on the final page.}\par
+\smallskip
+\textbf{Abstract.}
+We study squared linear measurements of a nonnegative vector when one reading is lost and its position is known. After each erasure, suppose a sign table separates vectors with at least three positive entries and its base retains full rank. Shifting every supplementary row (at least two) by a common ramp of irrational slope $t>2$ extends recovery to the whole orthant. For a fixed 171-dimensional instance we obtain an optimal three-row extension with coefficients in $(1,384)$. The proof uses prior certificates for this table. We also determine the cost of keeping every sign row, prove stability and give an exact decoder for rational signals.
+
+\sub{The design in one formula}
+Index coordinates by $D=\{0,\ldots,170\}$. A mask $U$ gives the sign row
+$\sv_U(i)=1-2\ones_U(i)$. Keep the prescribed 181 rows $M_0$ of OW04, defined on the next page. For the three masks
+\[
+ J=\big\{\{20,29,31\},\,\{29,50\},\,\{37,53\}\big\},
+\]
+measure the squares of the inner products with
+\[
+ \boxed{\quad a_U(i)=\sv_U(i)+\sqrt5\,(i+1),\qquad U\in J.\quad}
+\]
+Any 183 of the 184 readings determine every $w\in\RR^{171}_+$. Even two arbitrary new real rows cannot give this guarantee with $M_0$ fixed.
+
+\sub{What changes if the three sign masks are already installed?}
+\begin{center}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Rows retained & Added & Total & Guarantee after one erasure\\
+\midrule
+181 prescribed & 3 & 184 & All nonnegative vectors\\
+184 signs & 0 & 184 & At least three positive entries\\
+184 signs & 2 & 186 & All vectors in the orthant\\
+184 signs & 9 binary & 193 & All vectors in the orthant\\
+\bottomrule
+\end{tabular}
+\end{center}
+The optima are conditional on the retained rows and on the indicated coefficient class. The weighted extensions concern a larger design problem than the original sign-only task.
+
+\topic{1}{The fixed instance and its provenance}
+\markline{Input.}
+The definition of $M_0$ uses a public incidence table, reproduced in full in the accompanying \code{target.txt}. Read column $i$ of the integer tape as six consecutive bytes in little-endian order, starting with byte $6i$. Row $j$ contains coordinate $i$ if one of these bytes is $j+1$. Of the 175 rows numbered from zero, discard
+\[
+ 30,\ 37,\ 47,\ 103,\ 121,\ 173.
+\]
+Call the remaining set $B$. Append the twelve masks $H_0$ listed in the same statement. This gives $M_0=B\cup H_0$. Put $M=M_0\cup J$. The companion file \code{LocalTable/Base.lean} lists the 184 masks in decoder order as integers whose bit $i$ is the membership indicator of $i$.
+
+\sub{Three input facts}
+\textbf{I.} The rows of $M_0$ retain full column rank after erasing any one row. Indeed, the OW01 certificate gives full rank after deleting any two rows of $M_0$ with one of the allowed new sign rows adjoined. Delete that row and the prescribed old one.
+
+\textbf{II.} For every real row $a$, there exist distinct strictly positive $w,v$ of the same mass with identical squared readings on $M_0$ and
+$\langle a,w\rangle=\langle a,v\rangle$. This is the collision theorem of OW01. With two extra labels one can erase one and apply this fact to the other. With fewer, the same obstruction applies.
+
+\textbf{III.} After any one erasure the signs in $M$ distinguish all nonnegative vectors with at least three positive entries. This is the recovery part of the public OW04 result [6]. The proof combines the OW01 inverse, the OW04 rank and support certificates, and a separate two-coordinate calculation for the original statement.
+
+\sub{Scope of the frozen statement}
+The original problem also imposes eligibility conditions on each mask in $J$. These include membership in the prescribed parity class, size at most 85, absence of four rows simultaneously orthogonal to a strictly positive vector, and full rank after two deletions in each single-mask extension. It requires the four-row exclusion for the combined table as well. The local theorem checks these conditions for the \emph{sign} masks. The positive rows on the first page are an extension of the recovery problem.
+
+\markline{Attribution.}
+Facts I and II use the-little-bee's OW01 proof. Fact III was certified publicly by bfvx. Section 8 records the exact dependencies and the separate local computation.
+\prf{Example171.original\_rank, original\_collision, joint\_lower \quad OwTarget.table\_recovers\\
+\phantom{LEAN\quad}OW04Local.frozen \quad Example171.dimensions, original\_size}
+
+\topic{2}{What a sign table can distinguish}
+Let $D$ be a finite subset of the nonnegative integers, $n=|D|\ge3$. For a row $a$ write $L_a(w)=\langle a,w\rangle$ and $Y_a(w)=L_a(w)^2$. A nonempty sign table $M$ has property $\st$ if, after any one known erasure $e$, the map $w\mapsto (Y_a(w))_{a\in\Me}$ is injective on nonnegative vectors with at least three positive coordinates. Here $\Me=M\setminus\{e\}$. For sign rows we identify masks with their rows.
+
+\sub{A rank test on every support}
+\textbf{Proposition 1.}
+Property $\st$ holds exactly when the following condition holds for every $e$, $F\subseteq \Me$ and $T\subseteq D$ with $|T|\ge3$. If some $m\ge0$ supported \emph{exactly} on $T$ has $L_a(m)=0$ for all $a\in F$, then
+\[
+              (\Me\setminus F)|_T \quad\text{has full column rank.}
+\]
+For necessity it suffices to assume injectivity for pairs with identical support.
+
+\emph{Proof.} Suppose the rank condition fails and take a nonzero null vector $d$ supported in $T$. For sufficiently small $\lambda>0$, the two signals $m\pm\lambda d$ are strictly positive on $T$ and vanish off $T$. Their linear readings have opposite signs on $F$ and agree on its complement. Conversely, given equal squared readings, put $m=w+v$, $d=w-v$, $T=\supp m$ and $F=\{a\in\Me:L_a(d)\ne0\}$. Then
+\[
+ 0=Y_a(w)-Y_a(v)=L_a(m)L_a(d).
+\]
+Thus $F$ annihilates $m$, the complementary rows annihilate $d$, and the rank test forces $d=0$ whenever $|T|\ge3$.\hfill$\square$
+
+\sub{The remaining ambiguity}
+\textbf{Proposition 2.}
+For a table with $\st$, two nonnegative vectors agree in every surviving square precisely when they are equal or are obtained from one another by swapping two entries, with all other entries zero.
+
+\emph{Proof.} Proposition 1 handles $|T|\ge3$, even if an individual input has fewer than three positive entries. Taking $F=\varnothing$, $T=D$ also shows that $\Me$ has full column rank. For any two coordinates $i,j$ some surviving row has matching signs there and some has opposite signs. Otherwise their columns are proportional. On a vector supported on that pair, the two squares are $(x+y)^2$ and $(x-y)^2$. Nonnegativity determines $x+y$ and $|x-y|$, hence the unordered pair. Fill a missing coordinate with zero. Every sign row is insensitive to the swap.\hfill$\square$
+\prf{recovery\_iff \quad nonnegative\_collision\_iff \quad recovers\_iff\_swaps}
+
+\topic{3}{A common slope preserves rank}
+\textbf{Theorem 3.}
+Suppose the nonempty sign table $M_0$ has full column rank after one erasure and the sign table $M_0\cup J$ has $\st$, where $|J|\ge2$. Keep the old rows and give each supplementary label $U\in J$ the row
+\[
+       a_U=\sv_U+t p,\qquad p_i=i+1.
+\]
+For any irrational $t>2$, the squared readings recover every nonnegative vector after erasing any one label. The conclusion also holds for $t>\max(2,n!)$.
+
+\emph{Proof.} Fix an erasure and a pair $w,v$ with equal surviving squares. The old rows and the supplementary rows have separate labels. Each changed row is positive and strictly increasing, because its sign term changes by at most two between successive coordinates. Its retained square determines its nonnegative linear reading.
+
+Put $m=w+v$, $d=w-v$ and $T=\supp m$. If $|T|\le2$, the surviving old rows have full column rank. The two-coordinate argument in Proposition 2 leaves at most a swap. At least one positive increasing row survives. Its linear reading distinguishes unequal entries since the change is $(a_U(i)-a_U(j))(w_i-w_j)$.
+
+For $|T|\ge3$ let $F$ consist of surviving old rows with $L_a(d)\ne0$. They annihilate $m$. Apply Proposition 1 to the \emph{sign} table, deleting the mask of the lost label. If a mask occurs in both groups we may ignore the other copy of that mask. The remaining rows outside $F$ have full column rank on $T$. Choose an invertible square minor $A$ on these columns. Every selected old row annihilates $d$, and every selected supplementary row does so after its change. The resulting matrix is
+\[
+           A+t u p_T^{\mathsf T},\qquad
+           u_\ell=\ones_{\{\ell\ \mathrm{supplementary}\}} .
+\]
+Here $A$ is an integer sign matrix and $u,p_T$ are integral. Multilinearity kills every determinant term containing two copies of $p_T$. Consequently
+\[
+  \det(A+t u p_T^{\mathsf T})=\det A+t k,\qquad k\in\ZZ .
+\]
+This cannot vanish for irrational $t$. If $k\ne0$ and $t>n!$, use $|\det A|\le |T|!\le n!$. If $k=0$ the determinant does not change. The shifted rows thus force $d|_T=0$.\hfill$\square$
+
+\markline{Corollary.}
+For $M_0$ of Section 1 the optimum number of new real rows is three. Facts I and III supply the upper bound with $t=\sqrt5$ or $171!+1$. Fact II supplies the lower bound. For $\sqrt5$, every new entry lies between $\sqrt5-1>1$ and $171\sqrt5+1<384$.
+\prf{irrational\_transfer \quad Example171.joint\_optimum, joint\_sqrt\_five, joint\_coefficients}
+
+\topic{4}{Keeping every sign measurement}
+Suppose instead that a nonempty table $M$ with property $\st$ is already fixed. We add a family of real rows $a_1,\ldots,a_m$ and square their readings. The erased label can belong to either family. Even if two rows coincide, they retain separate labels.
+
+\sub{An exact criterion}
+\textbf{Theorem 4.} Recovery on the entire nonnegative orthant holds after every single erasure if and only if the $n$ column words
+\[
+         c_i=(a_1(i)^2,\ldots,a_m(i)^2),\qquad i\in D,
+\]
+have pairwise Hamming distance at least two.
+
+\emph{Proof.} Two different unit coordinate vectors have identical squares on every sign row. If their words differ in at most one place, erase that place, or any label if there is no difference. This proves necessity. For sufficiency, apply Proposition 2 to the surviving sign rows, discarding any one sign row if all survived. On a possible swap, the change in a supplementary square is
+\[
+ \big(a_\ell(i)x+a_\ell(j)y\big)^2-\big(a_\ell(i)y+a_\ell(j)x\big)^2
+       =\big(a_\ell(i)^2-a_\ell(j)^2\big)(x^2-y^2).
+\]
+At least one distinguishing row survives, so nonnegativity forces $x=y$.\hfill$\square$
+
+\sub{Optimal repair costs}
+Two real rows are necessary and sufficient. Take $i\mapsto i+1$ and $i\mapsto i+2$. If each row has at most $q$ distinct squared coefficients, $q\ge2$, an extension by $m$ rows exists exactly when
+\[
+                            n\le q^{m-1}.
+\]
+Indeed $m\ge2$ is necessary, and deleting one symbol leaves distinct words. This is the distance-two case of the Singleton bound. For sufficiency label the coordinates by distinct length-$(m-1)$ words over $\ZZ/q\ZZ$. Prepend the negative sum of the symbols. Any single change in the original word also changes the new symbol. Use representatives $0,\ldots,q-1$ as the real coefficients. Squaring preserves their distinctions. No field structure is needed.
+
+For $n=171$, binary rows require $m=9$ since $2^7<171\le2^8$. Row zero records the parity of the number of set bits in the index. Rows one through eight record its bits, least significant first. For example, indices 0 and 1 disagree on parity and the first bit, so deleting either still separates them.
+\prf{augmented\_iff \quad alphabet\_iff \quad Example171.real\_optimum, binary\_optimum, explicit\_binary}
+
+\topic{5}{Stability by decreasing coordinates}
+Here and below norms on finite vectors are maximum norms. Constants may depend on the entire fixed table. We do not estimate them numerically.
+
+\sub{A one-sided residual estimate}
+\textbf{Lemma 5.}
+For a real linear map $B$ on a finite coordinate space there exists $K>0$ such that every $x\ge0$ admits $u$ with
+\[
+          0\le u\le x,\qquad Bu=0,\qquad
+          \norm{x-u}_\infty\le K\norm{Bx}_\infty.
+\]
+\emph{Proof.} Induct on coordinate faces of the orthant. The zero face is immediate. If a face contains no nonzero nonnegative kernel vector, compactness of its unit section gives a positive minimum of $\norm{Bx}_\infty$ there. Set $u=0$. Otherwise fix a nonzero $z\ge0$ in the kernel on that face and put
+\[
+             \lambda=\min_{i:\,z_i>0}x_i/z_i,\qquad y=x-\lambda z.
+\]
+Then $0\le y\le x$, $By=Bx$ and $y$ is on a proper subface. Apply the induction hypothesis to get $0\le v\le y$ in the kernel. Take $u=v+\lambda z$. The error is $y-v$. There are finitely many subfaces, so their constants have a common bound.\hfill$\square$
+
+\sub{Approximation by an exact collision}
+Let $A$ be the matrix of retained rows. Suppose $w,v\ge0$ and
+\[
+                \max_a |Y_a(w)-Y_a(v)|\le\eps^2,\qquad \eps\ge0 .
+\]
+For each row one of $|L_a(w)-L_a(v)|$ and $|L_a(w)+L_a(v)|$ is at most $\eps$ since their product is at most $\eps^2$. Select these signs via a diagonal matrix $P$ with entries $\pm1$. Apply Lemma 5 to
+\[
+                  B=[\, A\ \ {-P A}\,],\qquad x=(w,v).
+\]
+We obtain $0\le w'\le w$, $0\le v'\le v$ with equal surviving squares and both coordinate reductions at most $K\eps$. Take a common $K$ over the finitely many sign choices and erased labels.
+
+If the design is injective on the whole orthant, $w'=v'$. Thus $\norm{w-v}_\infty\le K\eps$. The one-sided reductions avoid a factor of two. Conversely this estimate with $\eps=0$ implies injectivity. It applies to all three full-domain constructions on page 1.
+\prf{ConeResidual.approximate \quad Magnitude.near\_fibre\_square \quad augmented\_stability\_iff}
+
+\topic{6}{The boundary obstruction}
+\textbf{Corollary 6.}
+Let $M$ have $\st$. For a fixed erasure, if the retained squared readings of $w,v\ge0$ differ by at most $\eps^2$ in each coordinate, then either
+$\norm{w-v}_\infty\le K\eps$ or the two vectors can be reduced by at most $K\eps$ per coordinate to a two-coordinate swap. In particular,
+\[
+   \#\{i:w_i+v_i>2K\eps\}\ge3
+     \quad\Longrightarrow\quad \norm{w-v}_\infty\le K\eps .
+\]
+Indeed three such coordinates remain positive in the sum after the reductions of Section 5. This precludes a swap by Proposition 2.
+
+\sub{Even strictly positive signals can be far apart}
+For any sign table, even the table of \emph{all} sign rows, prescribe a tolerance $\delta>0$ and consider positive vectors of total mass one. Then
+\[
+ \sup\{\norm{w-v}_\infty : w,v>0,\ \ones^{\mathsf T}w=\ones^{\mathsf T}v=1,\
+                       |Y_a(w)-Y_a(v)|<\delta\ \text{for every row }a\}=1.
+\]
+To see this, fix $i\ne j$ and take $0<t<1/n$. Put $h=1-nt$ and
+\[
+        w=t\ones+h e_i,\qquad v=t\ones+h e_j .
+\]
+Their distance is $h$. For a sign vector $a$ the squared gap is
+\[
+ 2th\,\big|\textstyle\sum_\ell a_\ell\big|\,|a_i-a_j| .
+\]
+When the two signs differ, they cancel in the sum. The maximum over all sign vectors is exactly $4th(n-2)$, attained when the other signs agree. Letting $t$ decrease to zero proves the lower bound. The upper bound follows from the mass constraint. Thus exact recovery on positive inputs need not give any uniform modulus there. In this example the third largest entry of $w+v$ is $2t$.
+
+\sub{Sharp exponent on the whole orthant}
+For any finite real table take $w=c\eps\ones$ and $v=2c\eps\ones$. A sufficiently small constant $c>0$ depending only on the table ensures every squared gap is at most $\eps^2$, yet the distance equals $c\eps$. Hence an exponent greater than $1/2$ in the squared-reading error cannot hold uniformly near the origin. This argument uses signals of varying mass.
+\prf{swap\_stability \quad margin\_stability \quad boundary\_readings \quad boundary\_diameter \quad square\_root\_lower}
+
+\topic{7}{An exact rational decoder}
+Real injectivity does not furnish an efficient implementation by itself. For the specified table we give a finite algorithm with a small, reproducible list of candidate signs. Inputs here are exact squares of rational linear readings, with one convention for the quadratic field below.
+
+\sub{A finite list of sign patterns}
+Write $A$ for the $184\times171$ sign matrix. For $w\ge0$ a negative linear reading occurs exactly when the mask contains more than half its total mass. Two such masks share a coordinate of positive weight. Hence the negative masks on retained labels form a clique in the intersection graph. Zero readings have a unique signed value. Enumeration by increasing label gives the following counts for the full graph.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+Size & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8\\
+\midrule
+Cliques & 1 & 184 & 1978 & 6774 & 7783 & 3879 & 966 & 129 & 8\\
+\bottomrule
+\end{tabular}
+\end{center}
+There are 21,702 candidates including the empty set, before using the supplied zero pattern and the erasure. These counts are computations in Python.
+
+\sub{Testing each candidate}
+Write $A=(A_0^{\mathsf T}, A_1^{\mathsf T})^{\mathsf T}$ with $A_0$ square. Unpack the integer matrix $C$ from the OW01 inverse certificate. Verify $A_0 C=dI$, $d=13\,547\,760$, and form $G=[-A_1 C,\ dI]$. A signed reading vector $z$ is consistent exactly when $Gz=0$. If label $e$ is missing, use a row of $G$ nonzero in column $e$ to solve for $z_e$. Such a row exists by full rank after erasure. Check the remaining equations and recover $w=Cz_{0:171}/d$. Reject negative coordinates and recheck all available data. Completeness follows from the clique condition, and soundness from direct substitution. Additional rational rows only filter the list.
+
+\sub{The shared irrational slope}
+In the three-row design record each new square as $a+b\sqrt5$ with rational $a,b$. For $s=L_{\sv_U}(w)$ and $x=\langle p,w\rangle\ge |s|$, we have $a=s^2+5x^2$, $b=2sx$. Thus
+\[
+  r=\sqrt{a^2-5b^2}=5x^2-s^2,\qquad
+  s^2=(a-r)/2,\quad x^2=(a+r)/10.
+\]
+Recover the corresponding sign squares, run the same enumeration and check both components. Irrationality makes the pair unique. Finite-precision analog data need a different decoder.
+\prf{negative\_meet \quad unique\_of\_negative\_mask \quad decode\_joint\_label \quad split\_unique}
+
+\topic{8}{How the instance was checked}
+\sub{Formal reconstruction}
+The task is \code{L-triangle-log-saving-ow04}. A build-time comparison verifies that the type in \code{OW04Local.frozen} contains the original statement byte for byte. Its witness is $J$. The first step equates the bitmask rows with the incidence rows from OW01. The same packed inverse proves that the first 171 functionals span. For recovery set $m=w+v$ and $d=w-v$. A retained row is active if its value on $d$ is nonzero. Every active row bisects the mass of $m$.
+
+If all active masks intersect pairwise, use the OW04 covering families and the associated rank certificates, then the prefix inverse. If two active masks are disjoint, they cover the support of $m$. The local two-coordinate argument and the upstream large-support certificate exclude the possible supports of a nonzero difference. These cases use the public computations. The reconstruction omits the OW04 entry theorem and its final assembly module. The file \code{PROVENANCE.md} identifies all adaptations.
+
+\sub{Separate computational check}
+The program \code{verify.py} reads the statement and checks the witness with integer bitsets and elimination modulo $1\,000\,003$ and $1\,000\,000\,007$, separately. A full-rank minor modulo either prime suffices over the reals. In the intersecting case, 711 nonempty cliques require support restrictions in addition to the first rank test. The disjoint case uses a finite search with 7,586 recursive nodes. Both runs share this search logic. The Lean proof uses neither search output as a hypothesis.
+
+\sub{What is reproducible}
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Check & Scope\\
+\midrule
+Lean 4.36.0 & 24 local and 45 pinned community modules\\
+Public theorem audit & 79 axiom reports\\
+Decoder regression tests & 8 tests, 747 single-erasure positions\\
+Integer computation & Two moduli and reference outputs\\
+\bottomrule
+\end{tabular}
+\end{center}
+The 747 positions are $184+186+193+184$, each tested with a specified signal. The tests cover all labels in each design, a finite sample of signals. Lean checks the mathematical statements, the sign-pattern restriction and the identities for quadratic-field readings. The Python implementation itself has no machine-checked correctness proof.
+
+\topic{9}{Prior work and limits}
+The classical complement property characterizes real phase retrieval on the whole vector space modulo sign [1]. In Proposition 1 the admissible side of a partition must annihilate a vector positive on a specified support. The other side only needs rank on that support. This uses both the orthant and the erasure.
+
+Bernoulli measurements can fail on sparse vectors. Krahmer and Liu [2] study probabilistic recovery under control of large coordinates. The present starting point is a fixed sign table already certified on all vectors in the orthant with at least three positive entries. The supplements and lower bounds depend on what is held fixed.
+
+The puncturing argument in Section 4 is classical coding theory [3]. The residual estimate is related to Hoffman's bound for linear inequalities [4]. We use a direct argument that preserves coordinatewise order. Balan and Zou [5] analyze Lipschitz properties of phase retrieval for metrics adapted to the quotient. Here the error is maximum coordinate error on the nonnegative orthant, measured against error in the raw squared readings.
+
+\sub{Open questions}
+The common slope argument provides a small algebraic design and a large integer alternative. How small can integral coefficients be made? What is the best stability constant under a fixed normalization of the rows? A robust numerical decoder and a comparison with the optimal unrestricted design would require further work. No priority claim is made for the general tools or for the underlying public certificates.
+
+\sub{References and source records}
+{\small
+[1] R. Balan, P. Casazza and D. Edidin. \hrefpaper{https://doi.org/10.1016/j.acha.2005.07.001}{On signal reconstruction without phase}. Appl. Comput. Harmon. Anal. 20 (2006), 345--356.
+
+[2] F. Krahmer and Y.-K. Liu. \hrefpaper{https://arxiv.org/abs/1604.07281}{Phase retrieval without small-ball probability assumptions}. IEEE Trans. Inform. Theory 64 (2018), 485--500.
+
+[3] R. C. Singleton. \hrefpaper{https://doi.org/10.1109/TIT.1964.1053661}{Maximum distance $q$-nary codes}. IEEE Trans. Inform. Theory 10 (1964), 116--118.
+
+[4] A. J. Hoffman. \hrefpaper{https://doi.org/10.6028/jres.049.027}{On approximate solutions of systems of linear inequalities}. J. Res. Natl. Bur. Stand. 49 (1952), 263--265.
+
+[5] R. Balan and D. Zou. \hrefpaper{https://doi.org/10.1016/j.laa.2015.12.029}{On Lipschitz analysis and Lipschitz synthesis for the phase retrieval problem}. Linear Algebra Appl. 496 (2016), 152--181.
+
+[6] Goldbach Proofs, TriangleLogSaving. Amaori posed OW04. \orig{OW01}{5d8301ba4a4d7915fdf4b8aa6e62909dd8a8020b}{Ow01} by the-little-bee and \orig{OW04}{b6470e5d2a48ad26c6fb8ae3699cba766249e54e}{Ow04} by bfvx. Additional adaptations from OJ04 by zsyty and OH05 by carl-joseph-lee.
+}
+
+\medskip
+{\small\textbf{Use of AI.} OpenAI Codex contributed substantially to the mathematical arguments, Lean proofs, computations and writing. This preprint has not been peer reviewed. The companion provenance notes detail the work of prior contributors.}
+\end{document}

@@ -1,0 +1,14 @@
+{
+  "lean_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "build_inputs_sha256": "9fe8ca30af5f5cce2d61976096d4014a0955cc4fa769b2905f0b6a1b8237d390",
+  "modules": 171,
+  "test_files": 2,
+  "examples": 12,
+  "axiom_reports": 163,
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

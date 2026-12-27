@@ -1,0 +1,3 @@
+*.pdf binary
+Conjectures/** -whitespace
+target.txt -whitespace

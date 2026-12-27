@@ -1,0 +1,12 @@
+.build/
+.lake/
+__pycache__/
+*.olean*
+rerun.out
+/run
+paper/*.aux
+paper/*.out
+paper/*.log
+paper/*.synctex.gz
+paper/*.fls
+paper/*.fdb_latexmk
